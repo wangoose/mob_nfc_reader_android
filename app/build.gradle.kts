@@ -61,6 +61,7 @@ dependencies {
   implementation(projects.buildconfig)
   implementation(projects.data)
   implementation(projects.data.network.impl)
+  implementation(projects.data.nfc.impl)
   implementation(projects.presentation.scheme)
   implementation(projects.presentation.home.impl)
 

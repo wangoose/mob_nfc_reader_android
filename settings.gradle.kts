@@ -36,6 +36,8 @@ include(
   ":data",
   ":data:network:api",
   ":data:network:impl",
+  ":data:nfc:api",
+  ":data:nfc:impl",
   ":navigator",
   ":presentation",
   ":presentation:scheme",

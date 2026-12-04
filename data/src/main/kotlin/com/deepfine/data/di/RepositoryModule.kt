@@ -1,7 +1,9 @@
 package com.deepfine.data.di
 
 import com.deepfine.data.repository.MainRepositoryImpl
+import com.deepfine.data.repository.NfcRepositoryImpl
 import com.deepfine.domain.repository.MainRepository
+import com.deepfine.domain.repository.NfcRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -14,4 +16,9 @@ abstract class RepositoryModule {
   abstract fun bindMainRepository(
     mainRepositoryImpl: MainRepositoryImpl,
   ): MainRepository
+
+  @Binds
+  abstract fun bindNfcRepository(
+    nfcRepositoryImpl: NfcRepositoryImpl,
+  ): NfcRepository
 }
