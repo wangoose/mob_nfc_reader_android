@@ -21,5 +21,13 @@ sealed interface EditorIntent {
 
   data object OnReadCancelled : EditorIntent
 
+  data object OnWriteToSameTagRequested : EditorIntent
+
+  data object OnWriteToNewTagRequested : EditorIntent
+
+  data object OnWriteConfirmed : EditorIntent
+
+  data object OnWriteCancelled : EditorIntent
+
   data object OnNfcSettingsRequested : EditorIntent
 }

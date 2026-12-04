@@ -33,10 +33,18 @@ class NfcReaderMode @Inject constructor(
   internal val adapter: NfcAdapter?
     get() = NfcAdapter.getDefaultAdapter(context)
 
+  /** 쓰기에 쓰는 마지막 태그. Tag 객체는 태그가 필드 안에 있는 동안만 I/O가 가능하다. */
+  @Volatile
+  private var latestTag: Tag? = null
+
   // 콜백은 바인더 스레드에서 호출되므로 블로킹 태그 I/O를 여기서 바로 수행한다.
   private val readerCallback = NfcAdapter.ReaderCallback { tag: Tag ->
+    latestTag = tag
     mutableTagReads.tryEmit(tagReader.read(tag))
   }
+
+  /** 마지막으로 태깅된 태그가 [uid]와 같을 때만 반환한다. 다른 태그에 잘못 쓰지 않기 위함이다. */
+  internal fun findTag(uid: ByteArray): Tag? = latestTag?.takeIf { tag -> tag.id.contentEquals(uid) }
 
   override fun onActivityResumed(activity: Activity) {
     val options = Bundle().apply {
@@ -47,6 +55,7 @@ class NfcReaderMode @Inject constructor(
 
   override fun onActivityPaused(activity: Activity) {
     adapter?.disableReaderMode(activity)
+    latestTag = null
   }
 
   override fun onActivityCreated(

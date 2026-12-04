@@ -54,4 +54,35 @@
     <string name="editor_message_tag_read">태그를 읽었습니다.</string>
     <string name="editor_message_tag_read_failed">태그를 읽지 못했습니다. 태그를 다시 대주세요.</string>
     <string name="editor_message_tag_ignored_while_editing">편집 중인 내용이 있어 태그를 읽지 않았습니다. [읽기]를 누른 뒤 태그를 대주세요.</string>
+
+    <string name="editor_write_same_tag">이 태그에 저장</string>
+    <string name="editor_write_new_tag">새 태그에 쓰기</string>
+    <string name="editor_write_cancel">취소</string>
+    <string name="editor_write_waiting_title">기록할 태그를 대주세요</string>
+    <string name="editor_write_waiting_same_tag">읽은 태그(%1$s)에 현재 편집 내용을 저장합니다.</string>
+    <string name="editor_write_waiting_new_tag">대는 태그에 현재 편집 내용을 기록합니다.</string>
+    <string name="editor_write_waiting_consented">동의한 태그(%1$s)를 뗐다가 다시 대주세요.</string>
+    <string name="editor_write_waiting_hint">이미 태그를 대고 있다면 뗐다가 다시 대주세요.</string>
+    <string name="editor_writing_title">기록 중</string>
+    <string name="editor_writing_message">태그를 떼지 마세요.</string>
+    <string name="editor_verify_waiting_title">기록 확인</string>
+    <string name="editor_verify_waiting_message">포맷과 함께 기록했습니다. 확인을 위해 같은 태그(%1$s)를 뗐다가 다시 대주세요.</string>
+    <string name="editor_confirm_title">기존 데이터 교체</string>
+    <string name="editor_confirm_replace_foreign">이 태그(%1$s)에는 다른 NDEF 레코드가 있습니다. 기록하면 기존 레코드 %2$d개가 모두 삭제됩니다.</string>
+    <string name="editor_confirm_replace_unreadable">이 태그(%1$s)에는 해석할 수 없는 NDEF 데이터가 있습니다. 기록하면 기존 데이터가 모두 삭제됩니다.</string>
+    <string name="editor_confirm_replace_existing_kv">이 태그(%1$s)에는 기존 항목 %2$d개가 있습니다. 기록하면 기존 항목이 모두 교체됩니다.</string>
+    <string name="editor_confirm_accept">교체</string>
+
+    <string name="editor_message_write_succeeded">태그에 기록하고 다시 읽어 확인했습니다.</string>
+    <string name="editor_message_write_unverified">기록 확인을 취소했습니다. [읽기]로 태그 내용을 확인하세요.</string>
+    <string name="editor_message_write_uid_mismatch">기록 대상과 다른 태그입니다.</string>
+    <string name="editor_message_write_not_supported">NDEF를 지원하지 않는 태그입니다.</string>
+    <string name="editor_message_write_read_only">읽기 전용 태그입니다.</string>
+    <string name="editor_message_write_protected_data">지원하지 않는 형식의 앱 데이터가 있어 기록할 수 없습니다.</string>
+    <string name="editor_message_write_too_many_items">항목이 너무 많아 기록할 수 없습니다.</string>
+    <string name="editor_message_write_invalid_key">Key 오류가 있어 기록할 수 없습니다.</string>
+    <string name="editor_message_write_capacity_exceeded">이 태그의 용량보다 커서 기록할 수 없습니다.</string>
+    <string name="editor_message_write_tag_lost">기록 중 태그가 떨어졌습니다. 태그 내용이 손상됐을 수 있으니 같은 태그를 다시 대주세요.</string>
+    <string name="editor_message_write_io_error">기록하지 못했습니다. 같은 태그를 다시 대주세요.</string>
+    <string name="editor_message_write_verify_failed">기록한 내용과 태그 내용이 다릅니다. 같은 태그를 다시 대면 다시 기록합니다.</string>
 </resources>

@@ -30,4 +30,10 @@ class NfcTagMapperTest :
     test("UID는 콜론으로 구분한 대문자 HEX로 표시한다") {
       NfcTagMapper.formatUid(byteArrayOf(0x04, 0xA1.toByte(), 0x0F)) shouldBe "04:A1:0F"
     }
+
+    test("표시용 UID를 원래 바이트로 되돌린다") {
+      val uid: ByteArray = byteArrayOf(0x04, 0xA1.toByte(), 0x0F, 0xFF.toByte(), 0x00)
+
+      NfcTagMapper.parseUid(NfcTagMapper.formatUid(uid)) shouldBe uid
+    }
   })

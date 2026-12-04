@@ -7,13 +7,13 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -23,7 +23,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,12 +43,12 @@ import com.deepfine.editor.EditorNavKey
 import com.deepfine.editor.R
 import com.deepfine.editor.contract.EditorIntent
 import com.deepfine.editor.contract.EditorItemUiModel
-import com.deepfine.editor.contract.EditorMode
 import com.deepfine.editor.contract.EditorSideEffect
 import com.deepfine.editor.contract.EditorState
 import com.deepfine.editor.contract.EditorTagStatus
 import com.deepfine.editor.contract.EditorTagUiModel
 import com.deepfine.editor.ui.component.CapacityCard
+import com.deepfine.editor.ui.component.EditorDialogs
 import com.deepfine.editor.ui.component.KvItemCard
 import com.deepfine.editor.ui.component.TagInfoCard
 import com.deepfine.editor.viewmodel.EditorViewModel
@@ -104,18 +103,7 @@ private fun EditorScreen(
     Scaffold(
       topBar = { TopAppBar(title = { Text(text = stringResource(R.string.editor_title)) }) },
       snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-      bottomBar = {
-        Button(
-          onClick = { onIntent(EditorIntent.OnReadRequested) },
-          modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(16.dp),
-          enabled = state.availability == NfcAvailability.ENABLED,
-        ) {
-          Text(text = stringResource(R.string.editor_read))
-        }
-      },
+      bottomBar = { EditorBottomBar(state = state, onIntent = onIntent) },
     ) { innerPadding: PaddingValues ->
       Column(
         modifier = Modifier
@@ -171,18 +159,54 @@ private fun EditorScreen(
         }
       }
 
-      if (state.mode == EditorMode.WAITING_FOR_READ) {
-        AlertDialog(
-          onDismissRequest = { onIntent(EditorIntent.OnReadCancelled) },
-          confirmButton = {
-            TextButton(onClick = { onIntent(EditorIntent.OnReadCancelled) }) {
-              Text(text = stringResource(R.string.editor_read_cancel))
-            }
-          },
-          title = { Text(text = stringResource(R.string.editor_read_waiting_title)) },
-          text = { Text(text = stringResource(R.string.editor_read_waiting_message)) },
-        )
+      EditorDialogs(
+        mode = state.mode,
+        writeSession = state.writeSession,
+        onReadCancel = { onIntent(EditorIntent.OnReadCancelled) },
+        onWriteConfirm = { onIntent(EditorIntent.OnWriteConfirmed) },
+        onWriteCancel = { onIntent(EditorIntent.OnWriteCancelled) },
+      )
+    }
+  }
+}
+
+/** 같은 태그 갱신과 새 태그에 쓰기는 버튼을 분리해 의도하지 않은 태그에 쓰지 않도록 한다. */
+@Composable
+private fun EditorBottomBar(
+  state: EditorState,
+  onIntent: (EditorIntent) -> Unit,
+) {
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .navigationBarsPadding()
+      .padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      OutlinedButton(
+        onClick = { onIntent(EditorIntent.OnReadRequested) },
+        modifier = Modifier.weight(1f),
+        enabled = state.availability == NfcAvailability.ENABLED,
+      ) {
+        Text(text = stringResource(R.string.editor_read))
       }
+
+      OutlinedButton(
+        onClick = { onIntent(EditorIntent.OnWriteToNewTagRequested) },
+        modifier = Modifier.weight(1f),
+        enabled = state.canWriteToNewTag,
+      ) {
+        Text(text = stringResource(R.string.editor_write_new_tag))
+      }
+    }
+
+    Button(
+      onClick = { onIntent(EditorIntent.OnWriteToSameTagRequested) },
+      modifier = Modifier.fillMaxWidth(),
+      enabled = state.canWriteToSameTag,
+    ) {
+      Text(text = stringResource(R.string.editor_write_same_tag))
     }
   }
 }

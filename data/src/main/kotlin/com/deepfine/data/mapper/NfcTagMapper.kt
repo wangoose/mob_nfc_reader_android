@@ -8,10 +8,12 @@ import com.deepfine.domain.nfc.model.NfcTag
 import com.deepfine.domain.nfc.model.NfcTagContent
 import com.deepfine.domain.nfc.model.NfcTagNdefState
 import com.deepfine.domain.nfc.model.NfcTagType
+import com.deepfine.domain.nfc.model.NfcWriteResult
 import com.deepfine.nfc.model.NdefReadDto
 import com.deepfine.nfc.model.NfcAvailabilityDto
 import com.deepfine.nfc.model.NfcReadFailureDto
 import com.deepfine.nfc.model.NfcTagReadDto
+import com.deepfine.nfc.model.NfcWriteResultDto
 
 internal object NfcTagMapper {
   // NTAG21x GET_VERSION 응답: [1] vendor(NXP 0x04), [2] product type(NTAG 0x04), [6] storage size
@@ -24,6 +26,8 @@ internal object NfcTagMapper {
   private const val STORAGE_SIZE_NTAG213: Byte = 0x0F
   private const val STORAGE_SIZE_NTAG215: Byte = 0x11
   private const val STORAGE_SIZE_NTAG216: Byte = 0x13
+  private const val UID_SEPARATOR: String = ":"
+  private const val HEX_RADIX: Int = 16
 
   fun toScanResult(dto: NfcTagReadDto): NfcScanResult = when (dto) {
     is NfcTagReadDto.Success -> NfcScanResult.Scanned(
@@ -49,7 +53,24 @@ internal object NfcTagMapper {
     NfcAvailabilityDto.ENABLED -> NfcAvailability.ENABLED
   }
 
-  fun formatUid(uid: ByteArray): String = uid.joinToString(separator = ":") { byte -> "%02X".format(byte) }
+  fun formatUid(uid: ByteArray): String = uid.joinToString(separator = UID_SEPARATOR) { byte -> "%02X".format(byte) }
+
+  /** [formatUid]의 역변환 */
+  fun parseUid(uid: String): ByteArray = uid
+    .split(UID_SEPARATOR)
+    .map { byte -> byte.toInt(HEX_RADIX).toByte() }
+    .toByteArray()
+
+  fun toWriteResult(dto: NfcWriteResultDto): NfcWriteResult = when (dto) {
+    NfcWriteResultDto.VERIFIED -> NfcWriteResult.VERIFIED
+    NfcWriteResultDto.FORMATTED_UNVERIFIED -> NfcWriteResult.FORMATTED_UNVERIFIED
+    NfcWriteResultDto.VERIFY_FAILED -> NfcWriteResult.VERIFY_FAILED
+    NfcWriteResultDto.TAG_LOST -> NfcWriteResult.TAG_LOST
+    NfcWriteResultDto.READ_ONLY -> NfcWriteResult.READ_ONLY
+    NfcWriteResultDto.CAPACITY_EXCEEDED -> NfcWriteResult.CAPACITY_EXCEEDED
+    NfcWriteResultDto.NOT_SUPPORTED -> NfcWriteResult.NOT_SUPPORTED
+    NfcWriteResultDto.IO_ERROR -> NfcWriteResult.IO_ERROR
+  }
 
   fun toTagType(getVersionResponse: ByteArray?): NfcTagType {
     val isNtag: Boolean = getVersionResponse != null &&

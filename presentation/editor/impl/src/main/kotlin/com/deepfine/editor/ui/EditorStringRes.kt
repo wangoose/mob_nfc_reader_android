@@ -11,6 +11,18 @@ internal fun EditorMessage.toStringRes(): Int = when (this) {
   EditorMessage.TAG_READ -> R.string.editor_message_tag_read
   EditorMessage.TAG_READ_FAILED -> R.string.editor_message_tag_read_failed
   EditorMessage.TAG_IGNORED_WHILE_EDITING -> R.string.editor_message_tag_ignored_while_editing
+  EditorMessage.WRITE_SUCCEEDED -> R.string.editor_message_write_succeeded
+  EditorMessage.WRITE_UNVERIFIED -> R.string.editor_message_write_unverified
+  EditorMessage.WRITE_UID_MISMATCH -> R.string.editor_message_write_uid_mismatch
+  EditorMessage.WRITE_NOT_SUPPORTED -> R.string.editor_message_write_not_supported
+  EditorMessage.WRITE_READ_ONLY -> R.string.editor_message_write_read_only
+  EditorMessage.WRITE_PROTECTED_DATA -> R.string.editor_message_write_protected_data
+  EditorMessage.WRITE_TOO_MANY_ITEMS -> R.string.editor_message_write_too_many_items
+  EditorMessage.WRITE_INVALID_KEY -> R.string.editor_message_write_invalid_key
+  EditorMessage.WRITE_CAPACITY_EXCEEDED -> R.string.editor_message_write_capacity_exceeded
+  EditorMessage.WRITE_TAG_LOST -> R.string.editor_message_write_tag_lost
+  EditorMessage.WRITE_IO_ERROR -> R.string.editor_message_write_io_error
+  EditorMessage.WRITE_VERIFY_FAILED -> R.string.editor_message_write_verify_failed
 }
 
 @StringRes
