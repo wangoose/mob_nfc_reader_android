@@ -1,6 +1,6 @@
 [versions]
-applicationName = "DeepFine"
-applicationId = "com.deepfine.android"
+applicationName = "NFC Reader"
+applicationId = "com.deepfine.nfcreader"
 minSdk = "24"
 targetSdk = "37"
 compileSdk = "37"

@@ -1,5 +1,5 @@
 @file:Suppress("UnstableApiUsage")
-rootProject.name = "mob_android_template_compose"
+rootProject.name = "mob_nfc_reader_android"
 
 pluginManagement {
   includeBuild("build-logic")
