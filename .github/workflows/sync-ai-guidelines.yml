@@ -1,0 +1,15 @@
+name: Sync AI Guidelines
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    uses: deepfine/mob_github_workflows_android/.github/workflows/sync-ai-guidelines.yml@main
+    secrets: inherit
