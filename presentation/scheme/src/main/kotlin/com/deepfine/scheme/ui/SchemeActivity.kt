@@ -19,7 +19,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
-import com.deepfine.home.HomeNavKey
+import com.deepfine.editor.EditorNavKey
 import com.deepfine.navigator.LocalNavigator
 import com.deepfine.navigator.LocalResultStore
 import com.deepfine.navigator.Navigator
@@ -41,7 +41,7 @@ class SchemeActivity : ComponentActivity() {
     enableEdgeToEdge()
 
     setContent {
-      val backStack = rememberNavBackStack(HomeNavKey)
+      val backStack = rememberNavBackStack(EditorNavKey)
 
       val bottomSheetStrategy = remember { BottomSheetSceneStrategy<NavKey>() }
       val dialogStrategy = remember { DialogSceneStrategy<NavKey>() }

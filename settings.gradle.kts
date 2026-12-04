@@ -42,7 +42,9 @@ include(
   ":presentation",
   ":presentation:scheme",
   ":presentation:home:api",
-  ":presentation:home:impl"
+  ":presentation:home:impl",
+  ":presentation:editor:api",
+  ":presentation:editor:impl",
 )
 
 gradle.startParameter.excludedTaskNames.addAll(listOf(":build-logic:convention:testClasses"))

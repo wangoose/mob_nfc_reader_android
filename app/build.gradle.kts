@@ -64,6 +64,7 @@ dependencies {
   implementation(projects.data.nfc.impl)
   implementation(projects.presentation.scheme)
   implementation(projects.presentation.home.impl)
+  implementation(projects.presentation.editor.impl)
 
   implementation(libs.androidx.core.ktx)
   implementation(libs.splashScreen)

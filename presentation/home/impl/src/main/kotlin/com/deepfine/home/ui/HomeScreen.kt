@@ -30,12 +30,10 @@ import com.deepfine.navigator.LocalResultStore
 import com.deepfine.presentation.theme.ApplicationTheme
 import com.github.skydoves.navgraph.annotations.NavDestination
 import com.github.skydoves.navgraph.annotations.NavEdge
-import com.github.skydoves.navgraph.annotations.NavGraphRoot
 import com.github.skydoves.navgraph.annotations.NavPreview
 import kotlin.random.Random
 
 @Composable
-@NavGraphRoot
 @NavDestination(route = HomeNavKey::class)
 @NavEdge(to = SecondNavKey::class)
 fun HomeScreen(viewModel: HomeViewModel) {
