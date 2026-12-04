@@ -1,6 +1,7 @@
 plugins {
   alias(libs.plugins.spotless)
   alias(libs.plugins.deepfine.jvm)
+  alias(libs.plugins.deepfine.kotest)
 }
 
 dependencies {
